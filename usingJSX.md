@@ -1,10 +1,10 @@
 # Using JSX
 ## Wtf? JSX?
-Yes, you can use JSX within your DeStagnated components as of 1.2.0. It's not perfect, and is messing a lot of features, but it gets the job done
+Yes, you can use JSX within your DeStagnated components as of 1.2.0. It's not perfect, and is missing a lot of features, but it gets the job done
 
 ## Notes
 -   Code using JSX must be transpiled, hence, it cannot be written directly to the browser
--   You can use the CLI to transpile your JSX. See (https://github.com/Luke-zhang-04/DeStagnate/wiki/usingJSX#CLI)[https://github.com/Luke-zhang-04/DeStagnate/wiki/usingJSX#CLI]
+-   You can use the CLI to transpile your JSX. See [https://github.com/Luke-zhang-04/DeStagnate/wiki/usingJSX#CLI](https://github.com/Luke-zhang-04/DeStagnate/wiki/usingJSX#CLI)
 
 ## JSX vs DeStagnate.createElement
 We'll be using the counter example from [https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/src](https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/src)
