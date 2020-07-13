@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="https://github.com/Luke-zhang-04/DeStagnate/raw/master/assets/logo.png" alt="logo">
+    <img src="assets/logo.svg" alt="logo">
 </div>
 
 # Wiki
@@ -37,9 +37,8 @@ curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v<VERSION_
 curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v<VERSION_NAME>/destagnate.bundle.js -O js/destagnate.bundle.js # Download not minfiied file (not recommended for production)
 ```
 
-
 ## Basic Use
-See [https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/examples](https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/examples) for example code
+See [https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/src](https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/src) for example code
 ```js
 // browser env requires this
 const DS = DeStagnate,
@@ -56,7 +55,11 @@ class Counter extends DS.defualt {
         this.state = {}
     }
 
-    render = () => createElement("div", {})
+    // Using SD.createElement()
+    render = () => DS.createElement("div", {})
+    
+    // Alternatively, you can use JSX (this requires the CLI, which comes with this package)
+    render = () => <div></div>
 
 }
 
@@ -65,30 +68,3 @@ const counter = new Counter(document.querySelector("#parent"))
 
 counter.mount() // Must call once to mount the component
 ```
-
-```ts
-import DeStagnate, {createElement} from "DeStagnate"
-
-class Counter extends DeStagnate<{}, {[key: string]: string}> {
-
-    public constructor (parent: HTMLElement) {
-        super(parent)
-
-        this.state = {}
-    }
-
-    public render = (): HTMLElement => createElement("div", {})
-
-}
-
-if (document.querySelector("#parent")) {
-    // Warning: the parent must be dedicated to this component. Anything inside the parent will be removed on muatation
-    const counter = new Counter(
-        document.querySelector("#parent") as HTMLElement
-    )
-
-    counter.mount() // Must call once
-}
-```
-
-Created my free logo at [LogoMakr.com](https://my.logomakr.com/)
