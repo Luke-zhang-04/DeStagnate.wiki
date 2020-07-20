@@ -21,7 +21,7 @@ type ChildrenType = HTMLElement[]
     | (HTMLElement | string | number)[]
     
 /**
- * Creates a child element to DynamComponent
+ * Creates a child element to deStagnate
  * @param {string} tagName - name of HTML element
  * @param {undefined | Object.<string, string | number>} props - element properties, such as class, innerHTML, id, style, etc
  * @param {undefined | Array.<HTMLElement> | HTMLElement | Array.<string> | string | Array.<number> | number} children - children of this element. Can be nothing, number (converted to string), string (text), or another element. An array of any of these will create multiple children
