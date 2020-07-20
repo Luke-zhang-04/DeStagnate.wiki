@@ -88,9 +88,9 @@ Render is the output a component gives off and displays to the DOM. You can use 
  * @public
  * @instance
  * @abstract
- * @returns {null | HTMLElement | Array.<HTMLElement>} if returns null error will be thrown
+ * @returns {null | HTMLElement | Array.<HTMLElement> | Element | Array.<Element>} if returns null error will be thrown
  */
-public abstract render = (): null | HTMLElement | HTMLElement[] => null
+public abstract render = (): null | HTMLElement | HTMLElement[] | Element | Element[] => null
 ```
 
 ## Updating
