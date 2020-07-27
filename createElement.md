@@ -38,5 +38,5 @@ const createElement = <T extends keyof HTMLElementTagNameMap>(
     props?: {[key: string]: string | number},
     children?: ChildrenType,
     ...childrenArgs: ChildrenArrayType
-): HTMLElementTagNameMap[T] =>
+) => HTMLElementTagNameMap[T]
 ```
