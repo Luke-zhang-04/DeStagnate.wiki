@@ -26,3 +26,8 @@ const createDSComponent = <Props = Obj, State = Obj> (
     ref?: Ref<DeStagnate<Props, State>>,
 ) => HTMLDivElement
 ```
+
+## Usage
+
+[See example](https://luke-zhang-04.github.io/DeStagnate/#nested-h)
+[See source code of example](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/src/tictactoe.ts)

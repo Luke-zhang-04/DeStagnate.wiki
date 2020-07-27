@@ -179,3 +179,7 @@ interface CLIConfig {
 A config file needs to export either type `CLIConfig` or `CLIConfig[]`
 
 To see an example config file, see [https://github.com/Luke-zhang-04/DeStagnate/tree/master/destagnate.config.js](https://github.com/Luke-zhang-04/DeStagnate/tree/master/destagnate.config.js)
+
+## Usage
+[See example](https://luke-zhang-04.github.io/DeStagnate/http://127.0.0.1:5501/docs/#counter-h)
+[See source code of example](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/src/counter.js)

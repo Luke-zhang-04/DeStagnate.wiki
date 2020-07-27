@@ -22,3 +22,7 @@ const myComponent = new MyComponent(
     }
 )
 ```
+
+## Usage
+[See example](https://luke-zhang-04.github.io/DeStagnate/http://127.0.0.1:5501/docs/#props-h)
+[See source code of example](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/src/props.js)
