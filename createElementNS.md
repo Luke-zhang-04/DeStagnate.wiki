@@ -6,19 +6,18 @@ Creates an element with a namespace
 Type definitions can be found below
 
 ```ts
-type ChildrenFlatArrayType = HTMLElement[]
-    | string[]
-    | number[]
-    | Element[]
-    | ((HTMLElement | Element) | string)[]
-    | ((HTMLElement | Element) | number)[]
-    | (string | number)[]
-    | ((HTMLElement | Element) | string | number)[]
-    | (HTMLElement | Element)[]
+type ChildrenFlatArrayType = (HTMLElement
+    | Element
+    | number
+    | string
+)[]
 
 type ChildrenArrayType = ChildrenFlatArrayType
     | ChildrenArrayType[]
 
+/**
+ * All types the children parameter can be
+ */
 type ChildrenType = HTMLElement
     | string 
     | number 

@@ -49,30 +49,39 @@ export default abstract class DeStagnate
     <Props = Record<string, unknown>, State = Record<string, unknown>> {
 
     /**
-     * Sets state
-     * @public
-     * @instance
-     * @param {State} obj - state to set
-     * @returns {void} void
-     */
-    public setState = (obj: State) => void
-
-    /**
-     * State of component. Works similar React State
-     * @type {Object.<string, unknown> | undefined}
-     * @protected
-     * @instance
-     */
-    protected state: State // State is protected. To access state outside, see the getState getter
-
-    /**
      * Public getState getter as this.state itself is protected
      * @public
      * @instance
      * @returns {State} component state
      */
-    public get getState () => State
+    public get getState (): State
 
+    /**
+     * Get component state
+     * @protected
+     * @instance
+     * @returns {State} component state
+     */
+    protected get state (): State
+
+    /**
+     * Sets component state
+     * WARN: do not use this method to mutate the state directly
+     * @protected
+     * @instance
+     * @param {State} obj - state to set
+     */
+    protected set state (obj: State)
+
+    /**
+     * Sets state
+     * @public
+     * @instance
+     * @readonly
+     * @param {Partial<State>} obj - state to set
+     * @returns {void | Error} void
+     */
+    public readonly setState = (obj: Partial<State>): => void | Error
 }
 ```
 See [this example](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/examples/counter.js) for help on using state

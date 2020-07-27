@@ -6,36 +6,41 @@ Creates an HTML element
 Type definitions can be found below
 
 ```ts
-type ChildrenFlatArrayType = HTMLElement[]
-    | string[]
-    | number[]
-    | Element[]
-    | ((HTMLElement | Element) | string)[]
-    | ((HTMLElement | Element) | number)[]
-    | (string | number)[]
-    | ((HTMLElement | Element) | string | number)[]
-    | (HTMLElement | Element)[]
+type ChildrenFlatArrayType = (HTMLElement
+    | Element
+    | number
+    | string
+)[]
 
 type ChildrenArrayType = ChildrenFlatArrayType
     | ChildrenArrayType[]
 
+/**
+ * All types the children parameter can be
+ */
 type ChildrenType = HTMLElement
     | string 
     | number 
     | ChildrenArrayType
     | Element
+
+type EventFunc = (e: Event)=> void
+
+interface Ref<T = DeStagnate | HTMLElement> {
+    current: T | null,
+}
     
 /**
  * Creates a child element to DynamComponent
  * @param {string} tagName - name of HTML element
- * @param {undefined | Object.<string, string | number>} props - element properties, such as class, innerHTML, id, style, etc
- * @param {undefined | HTMLElement | Element | string | number | Array.<HTMLElement | Element> | Array.<string> | Array.<number>} children - children of this element. Can be nothing, number (converted to string), string (text), or another element. An array of any of these will create multiple children
- * @param {...(HTMLElement | string | number)} childrenArgs - rest parameter of children
+ * @param {undefined | Object.<string, string | number | Element | Ref | Function>} props - element properties, such as class, innerHTML, id, style, etc
+ * @param {undefined | number | string | HTMLElement | Element | Array.<number | string | HTMLElement | Element>} children - children of this element. Can be nothing, number (converted to string), string (text), or another element. An array of any of these will create multiple children
+ * @param {...(number | string | HTMLElement | Element)} childrenArgs - rest parameter of children
  * @returns {HTMLElement} html element
  */
 const createElement = <T extends keyof HTMLElementTagNameMap>(
     tagName: T,
-    props?: {[key: string]: string | number},
+    props?: {[key: string]: string | number | Element | Ref | EventFunc},
     children?: ChildrenType,
     ...childrenArgs: ChildrenArrayType
 ) => HTMLElementTagNameMap[T]
