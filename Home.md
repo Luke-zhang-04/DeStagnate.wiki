@@ -41,7 +41,7 @@ curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v<VERSION_
 curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v<VERSION_NAME>/destagnate.bundle.js -O destagnate.bundle.js
 
 # Latest
-curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v1.5.3/destagnate.bundle.js -O destagnate.bundle.js
+curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v1.6.0/destagnate.bundle.js -O destagnate.bundle.js
 ```
 
 With a CDN
@@ -53,7 +53,7 @@ With a CDN
 <script src="https://unpkg.com/destagnate@version/dist/deStagnate.bundle.js"></script>
 
 <!-- Latest -->
-<script src="https://unpkg.com/destagnate@1.5.3/dist/deStagnate.bundle.min.js"></script>
+<script src="https://unpkg.com/destagnate@1.6.0/dist/deStagnate.bundle.min.js"></script>
 ```
 ## Basic Use
 See [https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/src](https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/src) for example code
