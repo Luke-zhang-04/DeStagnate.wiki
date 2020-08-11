@@ -161,3 +161,16 @@ public readonly unmount = this.unmountComponent
  */
 public componentWillUnmount = () => void // Note that this function may return anything, but return void by default
 ```
+
+## Force Update
+```ts
+/**
+ * Forces a component to update
+ * Follows the same component updating procedure as setState without modifying state
+ * @public
+ * @instance
+ * @readonly
+ * @returns {void | Error} returns error if error is thrown
+ */
+public readonly forceUpdate = () => void | Error
+```

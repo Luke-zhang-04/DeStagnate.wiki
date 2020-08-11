@@ -1,5 +1,5 @@
 <div align="center">
-    <img width="50%" src="assets/logo.svg" alt="logo">
+    <img width="50%" src="https://github.com/Luke-zhang-04/DeStagnate/raw/master/assets/logo.svg" alt="logo">
 </div>
 
 # Wiki

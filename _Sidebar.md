@@ -11,5 +11,6 @@
 - [createElementNS()](https://github.com/Luke-zhang-04/DeStagnate/wiki/createElementNS)
 - [createRef()](https://github.com/Luke-zhang-04/DeStagnate/wiki/createRef)
 - [Event listeners](https://github.com/Luke-zhang-04/DeStagnate/wiki/events)
+- [Nested components](https://github.com/Luke-zhang-04/DeStagnate/wiki/nestedComponents)
 - [Props](https://github.com/Luke-zhang-04/DeStagnate/wiki/props)
 - [Using JSX](https://github.com/Luke-zhang-04/DeStagnate/wiki/usingJSX)

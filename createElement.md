@@ -10,6 +10,7 @@ type ChildrenFlatArrayType = (HTMLElement
     | Element
     | number
     | string
+    | DeStagnate<unknown, unknown>
 )[]
 
 type ChildrenArrayType = ChildrenFlatArrayType
@@ -23,6 +24,7 @@ type ChildrenType = HTMLElement
     | number 
     | ChildrenArrayType
     | Element
+    | DeStagnate<unknown, unknown>
 
 type EventFunc = (e: Event)=> void
 
@@ -47,5 +49,5 @@ const createElement = <T extends keyof HTMLElementTagNameMap>(
 ```
 
 ## Usage
-[See example](https://luke-zhang-04.github.io/DeStagnate/#props-h)
-[See source code of example](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/src/props.js)
+[See examples](hhttp://127.0.0.1:5501/docs/)
+[See source code of examples](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/src/)

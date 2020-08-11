@@ -1,7 +1,9 @@
 # CreateDSComponent
 Creates a nested component
 
-`DeStagnate.createDSComponent(Componnet, props?, ref?)`
+**WARNING** This function has been depreciated since verison 1.6.0. It is still usable for backwards compatibility, but it is highly discouraged.
+
+`DeStagnate.createDSComponent(Component, props?, ref?)`
 
 Type definitions can be found below
 
@@ -15,6 +17,9 @@ type Obj = Record<string, unknown>
 
 /**
  * Creates nested DeStagnate component
+ * @deprecated do not use this function, since 1.6.0
+ * @see {@link https://github.com/Luke-zhang-04/DeStagnate/wiki/createDSComponent}
+ * @see {@link https://github.com/Luke-zhang-04/DeStagnate/wiki/nestedComponents}
  * @param {DeStagnateConstructor} Component - DeStagnate component
  * @param {Object<string, unknown>} props - props of component
  * @param {Object<string, undefined | DeStagnate>} ref - ref object
@@ -27,7 +32,5 @@ const createDSComponent = <Props = Obj, State = Obj> (
 ) => HTMLDivElement
 ```
 
-## Usage
-
-[See example](https://luke-zhang-04.github.io/DeStagnate/#nested-h)
-[See source code of example](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/src/tictactoe.ts)
+## Depreciation
+The main problem with this method is that it's use causes it to create a new instance each time. For the new alternative, see [nested components](https://github.com/Luke-zhang-04/DeStagnate/wiki/nestedComponents)
