@@ -12,6 +12,7 @@
 These methods are related the the mouning of a component
 
 Components must be manually mounted initially using the `mount()` or `mountComponent()` methods. A component cannot mount itself.
+If no parent was passed in initially or set before, the parent parameter is required.
 
 ```ts
 /**
@@ -19,9 +20,10 @@ Components must be manually mounted initially using the `mount()` or `mountCompo
  * @public
  * @instance
  * @readonly
+ * @param {HTMLElement | undefined} parent - parent element to mount with; optional
  * @returns {HTMLElement | Array.<HTMLElement> | error} - result of append child to parent element
  */
-public readonly mountComponent = () => HTMLElement | HTMLElement[] | Error
+public readonly mountComponent = (parent?: HTMLElement) => HTMLElement | HTMLElement[] | Element | Element[] | Error
 public readonly mount = this.mountComponent
 
 /**
@@ -123,13 +125,20 @@ public componentWillUpdate = (): void => undefined
 ```
 
 ## Error catching
-```js
+```ts
 /**
  * Called when component catches error. Default behaviour is console.error
  * @param {Error} error - error object with info
  * @returns {void} void
  */
 public componentDidCatch = (error: Error) => void
+
+/**
+ * Called when component catches a warning. Default behaviour is console.warn
+ * @param {string} msg - warning message
+ * @returns {void} void
+ */
+public componentDidWarn = (msg: string) => void
 ```
 
 ## Unmounting
