@@ -14,7 +14,7 @@ We'll be using the counter example from [https://github.com/Luke-zhang-04/DeStag
 const DS = DeStagnate,
     {createElement} = DS
 
-class Counter extends DS.default {
+class Counter extends DS.Component {
 
     constructor (parent) {
         super(parent)
@@ -51,7 +51,7 @@ counter.mount() // Must call once
 /* eslint-disable multiline-comment-style, no-undef */
 const DS = DeStagnate
 
-class Counter extends DS.default {
+class Counter extends DS.Component {
 
     constructor (parent) {
         super(parent)
