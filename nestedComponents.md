@@ -5,5 +5,5 @@ The createElement function now accepts a DeStagnate component as a child. Create
 
 ## Usage
 
-[See example](https://luke-zhang-04.github.io/DeStagnate/#nested-h)
+[See example](https://luke-zhang-04.github.io/DeStagnate/ticTacToe.html)
 [See source code of example](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/src/tictactoe.ts)

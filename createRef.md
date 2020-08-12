@@ -20,5 +20,5 @@ const createRef = <T = DeStagnate | HTMLElement>() => Ref<T>
 ```
 
 ## Usage
-[See example](https://luke-zhang-04.github.io/DeStagnate/#ref-h)
+[See example](https://luke-zhang-04.github.io/DeStagnate/ref.html)
 [See source code of example](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/src/ref.ts)

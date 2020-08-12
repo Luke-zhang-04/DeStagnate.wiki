@@ -49,5 +49,5 @@ const createElement = <T extends keyof HTMLElementTagNameMap>(
 ```
 
 ## Usage
-[See examples](hhttp://127.0.0.1:5501/docs/)
+[See examples](https://luke-zhang-04.github.io/DeStagnate/)
 [See source code of examples](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/src/)

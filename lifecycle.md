@@ -68,7 +68,7 @@ export default abstract class DeStagnate
 
     /**
      * Sets component state
-     * WARN: do not use this method to mutate the state directly
+     * WARN: do not use this method to mutate the state directly. Only do this in the constructor.
      * @protected
      * @instance
      * @param {State} obj - state to set
@@ -86,7 +86,7 @@ export default abstract class DeStagnate
     public readonly setState = (obj: Partial<State>): => void | Error
 }
 ```
-See [this example](https://github.com/Luke-zhang-04/DeStagnate/blob/master/docs/examples/counter.js) for help on using state
+See [this example](https://luke-zhang-04.github.io/DeStagnate/state) for help on using state
 
 
 ## Render
