@@ -1,24 +1,31 @@
 <div align="center">
-    <img width="50%" src="https://github.com/Luke-zhang-04/DeStagnate/raw/master/assets/logo.svg" alt="logo">
+    <img width="50%" src="https://github.com/Luke-zhang-04/DeStagnate/blob/master/assets/logo.svg" alt="logo">
 </div>
-
-# Wiki
 
 <p align="center">
     <a href="https://github.com/Luke-zhang-04/DeStagnate/blob/master/LICENSE"><img src="https://img.shields.io/github/license/luke-zhang-04/destagnate" alt="License"/></a>
-    <a href="https://www.npmjs.com/package/destagnate"><img src="https://img.shields.io/npm/v/destagnate" alt="npm version"/></a>
+    <a href="https://www.npmjs.com/package/destagnate"><img src="https://img.shields.io/npm/v/destagnate?logo=npm" alt="npm version"/></a>
     <a href="https://github.com/Luke-zhang-04/DeStagnate/blob/master/dist/deStagnate.bundle.min.js"><img src="https://img.shields.io/github/size/luke-zhang-04/DeStagnate/dist/deStagnate.bundle.min.js?label=deStagnate.bundle.min.js" alt="bundle min size"></a>
     <a href="https://www.npmjs.com/package/destagnate"><img src="https://img.shields.io/npm/dt/destagnate"/></a>
+    <a href="https://github.com/Luke-zhang-04/DeStagnate/actions?query=workflow%3A%22Node.js+CI%22"><img src="https://img.shields.io/github/workflow/status/Luke-zhang-04/DeStagnate/Node.js%20CI/master?label=Tests&logo=github" alt="tests"/></a>
+    <br/>
     <a href="http://app.codacy.com/manual/luke.zhang2004/DeStagnate/dashboard"><img src="https://img.shields.io/codacy/grade/a59860e39a224bc3970e7e050a1be617?logo=codacy" alt="codacy grade"></a>
-    <a href="https://codeclimate.com/github/Luke-zhang-04/DeStagnate"><img src="https://img.shields.io/codeclimate/maintainability-percentage/Luke-zhang-04/DeStagnate?logo=code-climate" alt="codeclimage grade"/></a>
+    <a href="https://codeclimate.com/github/Luke-zhang-04/DeStagnate/maintainability"><img src="https://api.codeclimate.com/v1/badges/a4e072a738b46c76393b/maintainability" alt="maintainability grade"/></a>
+    <a href="https://codeclimate.com/github/Luke-zhang-04/DeStagnate/test_coverage"><img src="https://api.codeclimate.com/v1/badges/a4e072a738b46c76393b/test_coverage" alt="coverage"/></a>
 </p>
 
 Make creating dynamic components within static sites easier with DeStagnate, a ReactJS inspired library.
 
 [See some examples](https://luke-zhang-04.github.io/DeStagnate/)
 
+## Notice:
+Documentation has been moved to [https://luke-zhang-04.github.io/DeStagnate/docs](https://luke-zhang-04.github.io/DeStagnate/docs).
+
 ## Why not just use React?
 React is great for dynamic web applications, but it is not well optimised for static-like sites. With DeStagnate, you can create React-like componnets within the browser environment, or a bundler such as Webpack or Browserify. DeStagnate uses less resources, and was made with use in static sites as it's main purpose.
+
+## Documentation
+Documentation can be found at [https://github.com/Luke-zhang-04/DeStagnate/wiki](https://github.com/Luke-zhang-04/DeStagnate/wiki) for the latest version
 
 ## Installation
 Through NPM
@@ -41,7 +48,7 @@ curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v<VERSION_
 curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v<VERSION_NAME>/destagnate.bundle.js -O destagnate.bundle.js
 
 # Latest
-curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v1.6.1/destagnate.bundle.js -O destagnate.bundle.js
+curl -L https://github.com/Luke-zhang-04/destagnate/releases/download/v1.7.0/destagnate.bundle.js -O destagnate.bundle.js
 ```
 
 With a CDN
@@ -53,10 +60,11 @@ With a CDN
 <script src="https://unpkg.com/destagnate@version/dist/deStagnate.bundle.js"></script>
 
 <!-- Latest -->
-<script src="https://unpkg.com/destagnate@1.6.1/dist/deStagnate.bundle.min.js"></script>
+<script src="https://unpkg.com/destagnate@1.7.0/dist/deStagnate.bundle.min.js"></script>
 ```
+
 ## Basic Use
-See [https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/src](https://github.com/Luke-zhang-04/DeStagnate/tree/master/docs/src) for example code
+See [https://luke-zhang-04.github.io/DeStagnate/docs](https://luke-zhang-04.github.io/DeStagnate/docs) for example code and documentation.
 ```js
 // Browser env requires this
 const DS = DeStagnate
@@ -78,7 +86,7 @@ class Counter extends DS.Component {
     render = () => Counter.createElement("div")
     render = () => this.createElement("div")
 
-    // Alternatively, you can use JSX (this requires the CLI, which comes with this package)
+    // Alternatively, you can use JSX. You will need a tranpiler, though
     render = () => <div></div>
 
 }
