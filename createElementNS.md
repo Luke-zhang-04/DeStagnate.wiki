@@ -10,7 +10,7 @@ type ChildrenFlatArrayType = (HTMLElement
     | Element
     | number
     | string
-    | DeStagnate<unknown, unknown>
+    | DeStagnate<any, any>
 )[]
 
 type ChildrenArrayType = ChildrenFlatArrayType
@@ -24,7 +24,7 @@ type ChildrenType = HTMLElement
     | number 
     | ChildrenArrayType
     | Element
-    | DeStagnate<unknown, unknown>
+    | DeStagnate<any, any>
     
 /**
  * Creates a child element to deStagnate
