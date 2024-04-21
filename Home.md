@@ -75,8 +75,10 @@ You can create DOM elements, their properties, and their children declaratively 
 
 ```tsx
 ;<p>Hello world!</p> // Creates a paragraph element
-createElement("p", null, "Hello world!")
-html`<p>Hello world!</p>`
+
+createElement("p", null, "Hello world!") // Same
+
+html`<p>Hello world!</p>` // Also works
 ```
 
 DeStagnate can handle multiple children, and nested children are recursively handled "depth-first".
