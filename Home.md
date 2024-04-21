@@ -278,13 +278,61 @@ createElement(MyComponent2, {class: "My Title"}, "Hello world!", 100)
 html`<${MyComponent2} title="My Title">Hello world! ${100}<//>`
 ```
 
+### Namespaced Elements
+
+DeStagnate can create namespaced elements. If a namespace one of the [default namespaces](https://www.w3.org/TR/2011/WD-html5-20110405/namespaces.html), you can create elements from those namespaces with the `namespace:tagName` syntax. Otherwise, use `createElementNS`.
+
+```js
+/**
+ * Default HTML namespaces
+ *
+ * @see {@link https://www.w3.org/TR/2011/WD-html5-20110405/namespaces.html}
+ */
+export const namespaces = Object.freeze({
+    xml: "http://www.w3.org/XML/1998/namespace",
+    mathML: "http://www.w3.org/1998/Math/MathML",
+    xhtml: "http://www.w3.org/1999/xhtml",
+    xlink: "http://www.w3.org/1999/xlink",
+    svg: "http://www.w3.org/2000/svg",
+    xmlns: "http://www.w3.org/2000/xmlns/",
+})
+```
+
+```tsx
+;<svg:svg width={100} height={100} viewBox="0 0 100 100" fill="none">
+    <svg:rect width={100} height={100} fill="#0D6EFD" x={0} />
+</svg:svg>
+
+createElement(
+    "svg:svg",
+    {width: 100, height: 100, viewBox: "0 0 100 100", fill: "none"},
+    createElement("svg:rect", {width: 100, height: 100, fill: "#0D6EFD", x: 0}),
+)
+
+createElementNS(
+    "http://www.w3.org/2000/svg",
+    "svg",
+    {width: 100, height: 100, viewBox: "0 0 100 100", fill: "none"},
+    createElementNS("http://www.w3.org/2000/svg", "rect", {
+        width: 100,
+        height: 100,
+        fill: "#0D6EFD",
+        x: 0,
+    }),
+)
+
+html`<svg:svg width=${100} height=${100} viewBox="0 0 100 100" fill="none">
+    <svg:rect width=${100} height=${100} fill="#0D6EFD" x=${0} />
+</svg:svg>`
+```
+
 ### Utilities
 
 DeStagnate comes with a few utilities to make DOM manipulation easier. Most of these are also used under the hood by `createElement`. More precise documentation can be found at [https://luke-zhang-04.github.io/DeStagnate/docs](https://luke-zhang-04.github.io/DeStagnate/docs)
 
--   `setRefs` takes a ref or array of refs, and applies the current value to the first argument.
--   `bindProps` takes an object of props and sets element attributes accordingly. Specific details about what happens to what are in the [docs](https://luke-zhang-04.github.io/DeStagnate/docs/functions/bindProps.html)
--   `bindChildren` some child (which could be either a singular, array, or nested array of DOM nodes), and appends them to an element "depth first", in the order they appear. This is useful for iterating over data, and you don't have to worry about spreading or flattening.
+-   `setRefs` takes a ref or array of refs, and sets the current value of each ref to the given element.
+-   `bindProps` takes an object of props and sets element attributes accordingly. Specific details about what happens to what are in the [docs](https://luke-zhang-04.github.io/DeStagnate/docs/functions/bindProps.html).
+-   `bindChildren` takes some child (which could be either a singular, array, or nested array of DOM nodes), and appends them to an element "depth first", in the order they appear. This is useful for iterating over data, and you don't have to worry about spreading or flattening.
 -   `clearChildren` removes all children from a DOM node.
 
 ## Kitchen Sink Example
