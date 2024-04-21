@@ -93,6 +93,7 @@ DeStagnate can handle multiple children, and nested children are recursively han
         </ul>,
     ]}
 </div>
+
 createElement(
     "div",
     null,
@@ -106,6 +107,7 @@ createElement(
         ),
     ],
 )
+
 html`<div>
     <p>This is a</p>
     <i>paragraph</i>
@@ -128,6 +130,7 @@ myElement.appendChild(
         <div>World</div>
     </>,
 )
+
 myElement.appendChild(
     createElement(
         DeStagnate.Fragment,
@@ -136,6 +139,7 @@ myElement.appendChild(
         createElement("div", null, "World"),
     ),
 )
+
 myElement.appendChild(
     html`<${DeStagnate.Fragment}>
         <div>Hello</div>
@@ -152,7 +156,9 @@ The biggest risk of using `innerHTML` is XSS attacks and script injections. But 
 const myData = '<script>alert("xss")</script> <a>Malicious link</a>'
 
 ;<div>{myData}</div> // Will display as `<script>alert("xss")</script> <a>Malicious link</a>`
+
 createElement("div", null, myData) // Same
+
 html`<div>${myData}</div>` // Also same
 ```
 
@@ -162,7 +168,9 @@ Define element attributes like you would with React. Note that `class` is used i
 
 ```tsx
 ;<input class="my-class" disabled data-custom-prop="value" />
+
 createElement("input", {class: "my-class", disabled: true, "data-custom-prop": "value"})
+
 html`<input class="my-class" disabled data-custom-prop="value" />`
 ```
 
@@ -180,6 +188,7 @@ const myBadColor: "red; display: none"
         background: "blue",
     }}
 />
+
 createElement("div", {
     style: {
         padding: "1rem",
@@ -188,6 +197,7 @@ createElement("div", {
         background: "blue",
     },
 })
+
 html`<div
     style=${{
         padding: "1rem",
@@ -219,9 +229,12 @@ Like React, DeStagnate supports refs. Refs allow you to edit an element after it
 const ref = DeStagnate.createRef()
 
 ;<input ref={ref} />
+
 createElement("input", {ref})
+
 html`<input ref=${ref} />`
 
+// Update the value of the referenced DOM element
 ref.current.value = "Form value"
 ```
 
@@ -239,7 +252,9 @@ const MyComponent: DeStagnate.FC<MyProps> = ({title}, ...children) => (
 )
 
 ;<MyComponent title="My Title">Hello world!</MyComponent>
+
 createElement(MyComponent, {class: "My Title"}, "Hello world!")
+
 html`<${MyComponent} title="My Title">Hello world!<//>`
 
 // The return type and children of the function can also be specified
@@ -254,8 +269,10 @@ const MyComponent2: DeStagnate.FC<MyProps, [string, number], HTMLParagraphElemen
     ) as HTMLParagraphElement // JSX return type cannot be specified, so it's just `Node`
 
 ;<MyComponent2 title="My Title">Hello world!{100}</MyComponent2>
+
 // Typescript does not check if the JSX children type is valid, so these next two don't have to follow the rules
 createElement(MyComponent2, {class: "My Title"}, "Hello world!", 100)
+
 html`<${MyComponent2} title="My Title">Hello world! ${100}<//>`
 ```
 
